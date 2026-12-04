@@ -1,0 +1,8 @@
+# Contoh konfigurasi signing Android (Minggu 15 - SEC-004)
+# Salin file ini menjadi `android/key.properties` (sudah di-ignore di .gitignore)
+# dan isi dengan kredensial keystore milik Anda. JANGAN pernah commit key.properties
+# atau file .jks/.keystore ke Git.
+storePassword=REPLACE_WITH_STORE_PASSWORD
+keyPassword=REPLACE_WITH_KEY_PASSWORD
+keyAlias=upload
+storeFile=../upload-keystore.jks

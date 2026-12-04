@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SEC-003 (Minggu 15): kebijakan jaringan eksplisit.
+     - Cleartext (HTTP) ditolak untuk semua domain.
+     - Hanya CA sistem yang dipercaya (CA yang dipasang pengguna TIDAK dipercaya
+       pada build release, sehingga proxy MITM dengan CA buatan sendiri ditolak).
+     - debug-overrides hanya aktif pada build debuggable, untuk inspeksi lalu
+       lintas aplikasi milik sendiri secara sah. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+
+    <debug-overrides>
+        <trust-anchors>
+            <certificates src="user" />
+        </trust-anchors>
+    </debug-overrides>
+</network-security-config>
